@@ -1,0 +1,5 @@
+## Part 2 – Return-to-libc Attack
+
+This part demonstrates a Return-to-libc attack against a custom vulnerable Linux x86 program written in C. The program contains a classic stack buffer overflow vulnerability caused by the unsafe use of `strcpy()`. Unlike traditional shellcode injection, this attack takes advantage of existing functions in the C standard library while keeping the stack non-executable (NX/DEP enabled).
+
+The first exploit redirects execution to `system("/bin/sh")`, successfully spawning a shell. The exploit is then modified to redirect execution to another libc function, `printf()`, which prints a predefined message stored in the program's global memory. Throughout the process, GDB was used to determine the required buffer offset and locate the addresses of the required libc functions and program variables. This project demonstrates Return-to-libc exploitation, function redirection, and practical bypass techniques for non-executable stacks in a controlled educational environment.
